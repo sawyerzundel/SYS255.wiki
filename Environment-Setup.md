@@ -9,3 +9,13 @@ Through Server Manager on ad01, set the IP address to 10.0.5.5/24, the gateway t
 
 Finally, to join wks01 to the domain, its DNS must be set to 10.0.5.5. It can be joined to the domain under Control Panel > System and Security > System > System Properties > Computer Name/Domain Changes. Use the domain admin username and password. After restarting it, wks01 should be joined to the domain. 
 
+
+## Linux Configuration
+On dhcp01 (a CentOS 7 system), edit the file /etc/sysconfig/network-scripts/ifcfg-ens192 to include the following information in addition to what's already there:\ 
+BOOTPROTO=none\
+IPADDR=10.0.5.3\
+PREFIX=24\
+GATEWAY=10.0.5.2\
+DNS1=10.0.5.5\
+DOMAIN=sawyer.local\
+Next, reset the network with `systemctl restart network` and then use the command `hostnamectl set-hostname dhcp01-sawyer` to set the hostname. To add a new user to the system, use the commands `useradd sawyer-loc` and `passwd sawyer-loc`. Then, use `usermod -aG wheel sawyer-loc` to turn this into a privileged user. An A and PTR record can be made by registering a new host in the DNS manager named dhcp01-sawyer and with the IP address 10.0.5.3. At this point, dhcp01-sawyer should be able to ping the other systems on the domain using their hostnames. 
