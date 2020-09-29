@@ -37,3 +37,5 @@ Then, use the command `systemctl start dhcpd` to start the dhcp service, and `sy
 
 After this, on wks01, change the TCP/IPv4 properties to obtain an IP address and DNS server automatically.
 
+## Blocking SSH access from root
+To further secure the system, SSH access to the root account can be blocked by editing the file /etc/ssh/sshd_config. Find the line saying `PermitRootLogin`, and make sure that it says `PermitRootLogin no`, with no # before it (which would make it a comment). Afterwards, since this is a CentOS system, the SSH service must be restarted with the command `systemctl restart sshd`. 
